@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViralBoost AI — Vos publicités et publications en 30 secondes</title>
+<meta name="description" content="Générez publicités, posts Instagram et TikTok, et descriptions produit en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15173b;--violet:#5a3cf0;--violet-d:#4529d4;--sun:#ffc83d;--bg:#f5f6fb;--card:#fff;--line:#e2e4f1;--muted:#5e6288;--err:#b3261e;--ok:#1b7a43}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px}
+.logo{font:800 1.3rem "Bricolage Grotesque";text-decoration:none;color:inherit}
+.logo b{background:var(--sun);padding:0 6px;border-radius:6px}
+.hbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 .9rem Figtree;cursor:pointer;color:var(--ink);max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{display:grid;gap:28px;padding:24px 0 56px}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.sub{font-size:1.1rem;color:var(--muted);max-width:34ch}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px -18px rgba(21,23,59,.35)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 .9rem Figtree;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quota{font-size:.85rem;color:var(--muted);margin:0 0 4px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.go{margin-top:16px;width:100%;border:0;border-radius:12px;padding:14px;font:700 1rem Figtree;background:var(--violet);color:#fff;cursor:pointer}
+.go:hover{background:var(--violet-d)}.go:disabled{opacity:.6;cursor:wait}
+.out{margin-top:16px}
+.res{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px;font-size:.96rem}
+.err{color:var(--err);font-weight:500}.okm{color:var(--ok);font-weight:600}
+.small{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:600 .85rem Figtree;cursor:pointer;margin-top:8px;color:var(--ink)}
+.msg{padding:10px 12px;border-radius:12px;margin:8px 0;white-space:pre-wrap}
+.msg.u{background:var(--violet);color:#fff;margin-left:18%}.msg.a{background:var(--bg);margin-right:8%}
+section{padding:48px 0}
+section h2{font-size:clamp(1.7rem,5vw,2.4rem);margin-bottom:8px}
+.plans{display:grid;gap:14px;margin-top:22px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.plan.best{border:2px solid var(--violet)}
+.plan .tag{position:absolute;top:-12px;right:16px;background:var(--sun);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px}
+.price{font:800 2.2rem "Bricolage Grotesque";margin:6px 0 0}
+.price small{font:500 .95rem Figtree;color:var(--muted)}
+.fcfa{color:var(--muted);font-size:.9rem;margin:0}
+.plan ul{padding-left:18px;color:var(--muted);margin:10px 0 16px}
+.plan .go{margin-top:0}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem}
+dialog{border:0;border-radius:18px;padding:22px;width:min(440px,94vw);color:var(--ink);box-shadow:0 20px 60px -10px rgba(21,23,59,.5)}
+dialog::backdrop{background:rgba(21,23,59,.55)}
+dialog h2{font-size:1.5rem;margin-bottom:6px}
+dialog .x{float:right;border:0;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+.link{background:none;border:0;color:var(--violet);font:600 .9rem Figtree;cursor:pointer;padding:0;margin-top:12px;text-decoration:underline}
+.steps{padding-left:20px;margin:10px 0;color:var(--muted)}
+.steps b{color:var(--ink)}
+.pay{font-size:.88rem;border-top:1px solid var(--line);padding:6px 0;display:flex;justify-content:space-between;gap:8px}
+[hidden]{display:none!important}
+.vbar{background:#fff3c4;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:.9rem}
+.chk input{width:auto;margin-top:4px}
+@media(min-width:860px){.hero{grid-template-columns:1fr 1.05fr;align-items:center}.plans{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:no-preference){.go{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><b>Viral</b>Boost</a>
+  <button class="hbtn" id="acctBtn" type="button">Se connecter</button>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <h1>Votre pub est prête avant que le thé refroidisse.</h1>
+    <p class="sub">Publicités, posts Instagram et TikTok, fiches produit : décrivez votre produit, l'IA écrit pour vous, en français.</p>
+  </div>
+  <div class="tool">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="vbar" id="verifyBar" hidden></div>
+    <p class="quota" id="quota"></p>
+    <form id="form" novalidate></form>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+</div>
+<section id="tarifs">
+  <h2>Choisissez votre rythme</h2>
+  <p style="color:var(--muted);margin:0">Payez par Wave ou Orange Money. 5 essais gratuits à l'inscription.</p>
+  <div class="plans" id="plans"></div>
+</section>
+</main>
+<footer>© ViralBoost AI · <a href="/conditions.html">Conditions et confidentialité</a></footer>
+</div>
+
+<dialog id="authDlg"><button class="x" aria-label="Fermer" data-close>×</button>
+  <h2 id="authTitle"></h2><p class="quota" id="authSub"></p>
+  <form id="authForm" novalidate>
+    <div id="emRow"><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div>
+    <div id="pwRow"><label for="pw">Mot de passe (8 caractères minimum)</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <label class="chk" id="acceptRow"><input type="checkbox" id="accept"><span>J'accepte les <a href="/conditions.html" target="_blank" rel="noopener">conditions d'utilisation</a></span></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="go" type="submit" id="authGo"></button>
+  </form>
+  <button class="link" id="forgotBtn" type="button">Mot de passe oublié ?</button><br>
+  <button class="link" id="authSwap" type="button"></button>
+</dialog>
+
+<dialog id="payDlg"><button class="x" aria-label="Fermer" data-close>×</button>
+  <h2 id="payTitle"></h2>
+  <form id="payForm" novalidate>
+    <label for="prov">Payer avec</label>
+    <select id="prov"><option value="wave">Wave</option><option value="orange">Orange Money</option></select>
+    <ol class="steps" id="paySteps"></ol>
+    <label for="ref">Identifiant de transaction (reçu par SMS)</label>
+    <input id="ref" maxlength="40" autocomplete="off" placeholder="Ex : T1A2B3C4D5">
+    <p id="payMsg"></p>
+    <button class="go" type="submit">J'ai payé, activer mon offre</button>
+  </form>
+</dialog>
+
+<dialog id="accDlg"><button class="x" aria-label="Fermer" data-close>×</button>
+  <h2>Mon compte</h2><p id="accInfo"></p><div id="accPays"></div>
+  <p><a id="adminLink" href="/admin.html" hidden>Valider les paiements</a></p>
+  <button class="small" id="logout" type="button">Se déconnecter</button>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k==="class")e.className=v;else e.setAttribute(k,v)}e.append(...c);return e};
+async function api(path,method="GET",body){
+  let r;
+  try{r=await fetch(path,{method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined})}
+  catch{throw new Error("Connexion impossible. Vérifiez votre réseau.")}
+  let j={};try{j=await r.json()}catch{}
+  if(!r.ok)throw Object.assign(new Error(j.error||"Erreur"),{status:r.status,code:j.code});
+  return j;
+}
+const fmt=n=>n.toLocaleString("fr-FR");
+let me=null,cfg={plans:{}},cur="ad",history=[];
+
+const TOOLS={
+ ad:{label:"Publicité",cta:"Créer ma publicité",fields:[
+  {k:"produit",l:"Produit ou service",p:"Ex : savon naturel au karité"},
+  {k:"cible",l:"Client visé",p:"Ex : femmes de 20 à 40 ans à Dakar"},
+  {k:"ton",l:"Ton",o:["Chaleureux","Professionnel","Humoristique","Urgent"]},
+  {k:"plateforme",l:"Où publier ?",o:["Facebook","Instagram","TikTok","WhatsApp"]}]},
+ social:{label:"Instagram / TikTok",cta:"Créer ma publication",fields:[
+  {k:"plateforme",l:"Réseau",o:["Instagram","TikTok"]},
+  {k:"sujet",l:"De quoi parle la publication ?",p:"Ex : arrivage de nouveaux pagnes",area:1},
+  {k:"ton",l:"Ton",o:["Chaleureux","Professionnel","Humoristique","Inspirant"]}]},
+ product:{label:"Fiche produit",cta:"Rédiger la fiche",fields:[
+  {k:"nom",l:"Nom du produit",p:"Ex : Sac en cuir artisanal"},
+  {k:"details",l:"Ce qu'il faut savoir",p:"Matière, taille, couleurs, usage…",area:1},
+  {k:"cible",l:"Client visé",p:"Ex : étudiantes, voyageurs…"}]},
+ assistant:{label:"Assistant",cta:"Envoyer",chat:1,fields:[
+  {k:"q",l:"Posez votre question marketing",p:"Ex : comment avoir plus de clients sur WhatsApp ?",area:1}]}
+};
+const tabs=$("#tabs"),form=$("#form"),out=$("#out");
+
+function renderTabs(){
+  tabs.replaceChildren();
+  for(const [id,t] of Object.entries(TOOLS)){
+    const b=h("button",{type:"button",role:"tab","aria-selected":id===cur},t.label);
+    b.onclick=()=>{cur=id;out.replaceChildren();renderTabs();renderForm()};
+    tabs.append(b);
+  }
+}
+function renderForm(){
+  const t=TOOLS[cur];form.replaceChildren();
+  for(const f of t.fields){
+    let el;
+    if(f.o){el=h("select",{});f.o.forEach(o=>el.add(new Option(o,o)))}
+    else{el=h(f.area?"textarea":"input",{placeholder:f.p||""});if(!f.area)el.maxLength=200}
+    el.id="f_"+f.k;el.name=f.k;
+    form.append(h("label",{for:el.id},f.l),el);
+  }
+  form.append(h("button",{class:"go",type:"submit"},t.cta));
+}
+function renderQuota(){
+  $("#quota").textContent=me?`${me.plan.name} : ${me.used} sur ${me.quota} utilisées${me.plan.trial?" (essai gratuit)":" ce mois-ci"}`
+    :"Créez un compte gratuit : 5 essais offerts.";
+  $("#acctBtn").textContent=me?me.email:"Se connecter";
+  const vb=$("#verifyBar");
+  if(me&&!me.verified){
+    const b=h("button",{class:"link",type:"button"},"Renvoyer le lien");
+    b.onclick=async()=>{b.disabled=true;try{await api("/api/resend-verification","POST",{});vb.replaceChildren(h("span",{},"Lien renvoyé. Regardez aussi dans les courriers indésirables."))}catch(ex){vb.replaceChildren(h("span",{},ex.message))}};
+    vb.replaceChildren(h("span",{},`Confirmez votre email : un lien a été envoyé à ${me.email}. `),b);vb.hidden=false;
+  }else vb.hidden=true;
+}
+function show(text,isErr){
+  out.replaceChildren(h("div",{class:isErr?"res err":"res"},text));
+  if(!isErr){const c=h("button",{class:"small",type:"button"},"Copier le texte");
+    c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent="Copié"}catch{c.textContent="Copie impossible"}};
+    out.append(c)}
+}
+function showChat(){out.replaceChildren(...history.map(m=>h("div",{class:"msg "+(m.role==="user"?"u":"a")},m.content)))}
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!me){openAuth("register","Créez un compte gratuit pour lancer vos 5 essais.");return}
+  if(!me.verified){show("Confirmez d'abord votre email : un lien vous a été envoyé.",true);return}
+  const t=TOOLS[cur],btn=form.querySelector(".go"),data=Object.fromEntries(new FormData(form));
+  const first=t.fields.find(f=>!f.o);
+  if(first&&!String(data[first.k]||"").trim()){show("Remplissez le premier champ pour continuer.",true);return}
+  btn.disabled=true;btn.textContent="Écriture en cours…";
+  const body={tool:cur};
+  if(t.chat){history.push({role:"user",content:data.q});body.messages=history;showChat();form.q.value=""}
+  else body.fields=data;
+  try{
+    const j=await api("/api/generate","POST",body);
+    me.used=j.used;renderQuota();
+    if(t.chat){history.push({role:"assistant",content:j.text});showChat()}else show(j.text);
+  }catch(err){
+    if(t.chat)history.pop();
+    if(err.status===401){me=null;renderQuota();openAuth("login","Votre session a expiré.");return}
+    if(err.code==="unverified"){me.verified=false;renderQuota()}
+    show(err.message,true);
+    if(err.status===402||(err.status===403&&!err.code))document.getElementById("tarifs").scrollIntoView({behavior:"smooth"});
+  }finally{btn.disabled=false;btn.textContent=t.cta}
+});
+
+/* ---- Offres ---- */
+function renderPlans(){
+  const box=$("#plans");box.replaceChildren();
+  const feats={start:["Publicités","Fiches produit","50 générations par mois"],
+    growth:["Tout Démarrage","Posts Instagram et TikTok","200 générations par mois"],
+    pro:["Tout Croissance","Assistant marketing","1 000 générations par mois"]};
+  for(const [k,p] of Object.entries(cfg.plans)){
+    const b=h("button",{class:"go",type:"button"},"Choisir cette offre");
+    b.onclick=()=>me?openPay(k):openAuth("register","Créez un compte pour choisir une offre.");
+    box.append(h("div",{class:"plan"+(k==="growth"?" best":"")},
+      ...(k==="growth"?[h("span",{class:"tag"},"Le plus choisi")]:[]),
+      h("h3",{},p.name),
+      h("p",{class:"price"},`${p.eur} € `,h("small",{},"/ mois")),
+      h("p",{class:"fcfa"},`soit ${fmt(p.fcfa)} FCFA`),
+      h("ul",{},...feats[k].map(x=>h("li",{},x))),b));
+  }
+}
+
+/* ---- Connexion / inscription ---- */
+const authDlg=$("#authDlg");let mode="login",resetToken=null;
+const TITLES={login:"Connexion",register:"Créer un compte",forgot:"Mot de passe oublié",reset:"Nouveau mot de passe"};
+const GO={login:"Me connecter",register:"Créer mon compte",forgot:"Envoyer le lien",reset:"Changer le mot de passe"};
+function openAuth(m,sub=""){
+  mode=m;const err=$("#authErr");err.className="err";err.textContent="";$("#authSub").textContent=sub;
+  $("#authTitle").textContent=TITLES[m];$("#authGo").textContent=GO[m];
+  $("#emRow").hidden=m==="reset";$("#pwRow").hidden=m==="forgot";$("#acceptRow").hidden=m!=="register";
+  $("#forgotBtn").hidden=m!=="login";$("#authSwap").hidden=m==="reset";
+  $("#authSwap").textContent=m==="login"?"Pas de compte ? Créer un compte":m==="register"?"Déjà un compte ? Me connecter":"Retour à la connexion";
+  $("#pw").autocomplete=m==="login"?"current-password":"new-password";
+  if(!authDlg.open)authDlg.showModal();
+}
+$("#authSwap").onclick=()=>openAuth(mode==="login"?"register":"login");
+$("#forgotBtn").onclick=()=>openAuth("forgot","Nous vous envoyons un lien par email.");
+$("#authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const err=$("#authErr");err.className="err";err.textContent="";
+  try{
+    if(mode==="forgot"){
+      await api("/api/forgot","POST",{email:$("#em").value});
+      err.className="okm";err.textContent="Si un compte existe avec cet email, un lien vient d'être envoyé. Regardez aussi dans les courriers indésirables.";return;
+    }
+    if(mode==="reset"){me=await api("/api/reset","POST",{token:resetToken,password:$("#pw").value});resetToken=null}
+    else{
+      const body={email:$("#em").value,password:$("#pw").value};
+      if(mode==="register")body.accept=$("#accept").checked;
+      me=await api("/api/"+mode,"POST",body);
+    }
+    $("#pw").value="";authDlg.close();renderQuota();
+  }catch(ex){err.textContent=ex.message}
+});
+
+/* ---- Paiement ---- */
+const payDlg=$("#payDlg");let payPlan=null;
+function payInstructions(){
+  const p=cfg.plans[payPlan],prov=$("#prov").value;
+  const num=prov==="wave"?cfg.wave:cfg.orange,name=prov==="wave"?"Wave":"Orange Money";
+  $("#paySteps").replaceChildren(
+    h("li",{},"Envoyez ",h("b",{},`${fmt(p.fcfa)} FCFA`)," par ",name," au ",h("b",{},num||"(numéro non configuré)")),
+    h("li",{},"Recopiez ci-dessous l'identifiant de transaction du SMS de confirmation."),
+    h("li",{},"Votre offre est activée dès que nous avons vérifié le paiement."));
+}
+function openPay(k){
+  payPlan=k;$("#payTitle").textContent="Offre "+cfg.plans[k].name;
+  $("#payMsg").textContent="";$("#ref").value="";payInstructions();payDlg.showModal();
+}
+$("#prov").onchange=payInstructions;
+$("#payForm").addEventListener("submit",async e=>{
+  e.preventDefault();const m=$("#payMsg");m.className="err";m.textContent="";
+  try{
+    await api("/api/payments","POST",{plan:payPlan,provider:$("#prov").value,reference:$("#ref").value});
+    m.className="okm";m.textContent="Paiement reçu. Nous le vérifions et activons votre offre très vite.";
+  }catch(err){m.textContent=err.message}
+});
+
+/* ---- Compte ---- */
+const accDlg=$("#accDlg");
+const STATUS={pending:"en attente",approved:"validé",rejected:"refusé"};
+$("#acctBtn").onclick=async()=>{
+  if(!me){openAuth("login");return}
+  $("#accInfo").textContent=`${me.email} — ${me.plan.name}`+(me.plan.lifetime?", à vie":me.plan.until?`, jusqu'au ${new Date(me.plan.until).toLocaleDateString("fr-FR")}`:"");
+  $("#adminLink").hidden=!me.admin;
+  const box=$("#accPays");box.replaceChildren();accDlg.showModal();
+  try{const j=await api("/api/payments");
+    box.append(...j.payments.map(p=>h("div",{class:"pay"},h("span",{},`${cfg.plans[p.plan]?.name||p.plan} · ${p.provider==="wave"?"Wave":"Orange Money"} · ${p.reference}`),h("span",{},STATUS[p.status]))))}catch{}
+};
+$("#logout").onclick=async()=>{await api("/api/logout","POST",{});me=null;history=[];out.replaceChildren();accDlg.close();renderQuota()};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+(async()=>{
+  renderTabs();renderForm();
+  try{cfg=await api("/api/config");me=(await api("/api/me")).user}catch(e){show(e.message,true)}
+  renderPlans();renderQuota();
+  const rt=new URLSearchParams(location.search).get("reset");
+  if(rt){resetToken=rt;history.replaceState(null,"",location.pathname);openAuth("reset","Choisissez un nouveau mot de passe.")}
+  const vt=new URLSearchParams(location.search).get("verify");
+  if(vt){
+    history.replaceState(null,"",location.pathname);
+    try{
+      await api("/api/verify","POST",{token:vt});
+      if(me){me=(await api("/api/me")).user;renderQuota()}
+      show(me?"Email confirmé. Vos 5 essais gratuits sont disponibles.":"Email confirmé. Connectez-vous pour commencer.");
+    }catch(ex){show(ex.message,true)}
+  }
+})();
+</script>
+</body>
+</html>

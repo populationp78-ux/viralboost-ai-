@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — ViralBoost AI</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f6fb;color:#15173b}
+main{max-width:720px;margin:0 auto;padding:20px}
+h1{font-size:1.5rem}
+.row{background:#fff;border:1px solid #e2e4f1;border-radius:12px;padding:12px 14px;margin:10px 0}
+.row b{word-break:break-all}
+button{border:0;border-radius:8px;padding:9px 14px;font:600 .9rem system-ui;cursor:pointer;margin:8px 8px 0 0}
+.ok{background:#1b7a43;color:#fff}.no{background:#eee;color:#15173b}
+.s{color:#5e6288;font-size:.9rem}.err{color:#b3261e}
+</style></head><body><main>
+<h1>Paiements à vérifier</h1>
+<p class="s">Comparez l'identifiant avec le SMS ou l'historique de votre compte Wave / Orange Money avant de valider. Chaque validation active l'offre pour 30 jours.</p>
+<p><a href="/">Retour au site</a></p>
+<div id="list"></div>
+<script>
+const NAMES={start:"Démarrage",growth:"Croissance",pro:"Pro"},PRICE={start:"9 840",growth:"19 020",pro:"32 140"};
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);e.append(...c);return e};
+const list=document.getElementById("list");
+async function call(p,m="GET",b){const r=await fetch(p,{method:m,headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===401||r.status===403?"Connectez-vous avec le compte administrateur sur la page d'accueil.":(j.error||"Erreur"));return j}
+async function load(){
+  list.replaceChildren();
+  try{
+    const {payments}=await call("/api/admin/payments");
+    if(!payments.length)list.append(h("p",{class:"s"},"Aucun paiement pour le moment."));
+    for(const p of payments){
+      const row=h("div",{class:"row"},
+        h("div",{},h("b",{},p.email)," · ",NAMES[p.plan]||p.plan," (",PRICE[p.plan]||"?"," FCFA)"),
+        h("div",{class:"s"},(p.provider==="wave"?"Wave":"Orange Money")+" · réf. ",h("b",{},p.reference)," · ",new Date(p.created_at).toLocaleString("fr-FR")));
+      if(p.status==="pending"){
+        const act=async a=>{try{await call("/api/admin/payments/"+p.id,"POST",{action:a});load()}catch(e){alert(e.message)}};
+        const y=h("button",{class:"ok",type:"button"},"Valider"),n=h("button",{class:"no",type:"button"},"Refuser");
+        y.onclick=()=>act("approve");n.onclick=()=>act("reject");row.append(y,n);
+      }else row.append(h("div",{class:"s"},p.status==="approved"?"Validé":"Refusé"));
+      list.append(row);
+    }
+  }catch(e){list.append(h("p",{class:"err"},e.message))}
+}
+load();
+</script></main></body></html>
